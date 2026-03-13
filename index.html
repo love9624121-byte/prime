@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRIME | Elite Developer Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100;300;400;600;900&family=JetBrains+Mono:wght@400;700&display=swap');
+
+        :root {
+            --gold: #D4AF37;
+            --gold-glow: rgba(212, 175, 55, 0.4);
+            --dark: #050505;
+        }
+
+        body {
+            background-color: var(--dark);
+            color: #ffffff;
+            font-family: 'Outfit', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* --- ADVANCED EFFECTS --- */
+
+        .gold-text {
+            background: linear-gradient(135deg, #F9E076 0%, #D4AF37 50%, #B8860B 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 4s linear infinite;
+        }
+
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+
+        .glass-card {
+            background: rgba(15, 15, 15, 0.6);
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--gold);
+            box-shadow: 0 30px 60px -12px var(--gold-glow);
+        }
+
+        /* Tech Arsenal Floating Transition */
+        .tech-box {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(255,255,255,0.05);
+            background: rgba(255,255,255,0.02);
+        }
+
+        .tech-box:hover {
+            background: var(--gold);
+            transform: translateY(-8px) rotate(2deg);
+            box-shadow: 0 15px 30px rgba(212, 175, 55, 0.3);
+        }
+
+        .tech-box:hover i, .tech-box:hover span {
+            color: black !important;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: 1s all cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        #canvas-container {
+            position: fixed;
+            top: 0; left: 0;
+            z-index: -1;
+            width: 100%; height: 100vh;
+        }
+
+        .mono { font-family: 'JetBrains+Mono', monospace; }
+
+        .skill-bar-inner {
+            transition: width 2.5s cubic-bezier(0.65, 0, 0.35, 1);
+            width: 0;
+        }
+        .reveal.active .skill-bar-inner.p-100 { width: 100%; }
+        .reveal.active .skill-bar-inner.p-98 { width: 98%; }
+
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+    <div id="canvas-container"></div>
+
+    <nav class="fixed top-0 w-full z-50 px-6 md:px-12 py-6 flex justify-between items-center bg-black/40 backdrop-blur-xl border-b border-white/5">
+        <div class="text-3xl font-black tracking-tighter gold-text">PRIME</div>
+        
+        <div class="hidden md:flex space-x-12 text-[10px] uppercase font-bold tracking-[0.4em]">
+            <a href="#home" class="hover:text-yellow-500 transition-all">Home</a>
+            <a href="#projects" class="hover:text-yellow-500 transition-all">Projects</a>
+            <a href="#skills" class="hover:text-yellow-500 transition-all">Arsenal</a>
+            <a href="#headquarters" class="hover:text-yellow-500 transition-all">HQ</a>
+        </div>
+
+        <div class="flex items-center space-x-6">
+            <a href="#" class="hover:scale-125 transition-transform text-zinc-400 hover:text-white">
+                <i data-lucide="github" class="w-5 h-5"></i>
+            </a>
+            <a href="#" class="hover:scale-125 transition-transform text-zinc-400 hover:text-white">
+                <i data-lucide="instagram" class="w-5 h-5"></i>
+            </a>
+        </div>
+    </nav>
+
+    <section id="home" class="min-h-screen flex flex-col justify-center items-center text-center px-6 pt-20">
+        <div class="reveal">
+            <h1 class="text-6xl md:text-[9.5rem] font-black mb-6 leading-none tracking-tighter uppercase">
+                THE <span class="gold-text">PRIME</span> <br> LEGACY.
+            </h1>
+            <p class="max-w-2xl text-zinc-400 text-lg md:text-xl font-light mb-12 leading-relaxed">
+                High-End code, ultra-modern logic. Main digital boundaries ko break karta hoon 
+                taki aapko mile ek <span class="text-white font-bold">God-Tier Experience</span>.
+            </p>
+            <div class="flex flex-col md:flex-row space-y-4 md:space-y-0 md:space-x-8 justify-center">
+                <a href="#projects" class="bg-white text-black px-12 py-5 font-black text-xs uppercase tracking-widest hover:bg-yellow-500 hover:scale-105 transition-all shadow-2xl">
+                    Projects Archive
+                </a>
+                <a href="#headquarters" class="border border-white/10 px-12 py-5 font-black text-xs uppercase tracking-widest hover:border-yellow-500 transition-all backdrop-blur-md">
+                    Access HQ
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-32 px-6 md:px-24">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-24 reveal">
+            <div>
+                <p class="gold-text mono text-xs mb-2 tracking-[0.5em] uppercase">Deployment</p>
+                <h2 class="text-5xl md:text-7xl font-black uppercase italic">Elite Projects</h2>
+            </div>
+            <div class="h-1 w-40 bg-yellow-600 hidden md:block mb-4"></div>
+        </div>
+
+        <!-- Yahan naye projects add karein -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+            
+            <!-- Project Card Example -->
+            <div class="glass-card p-10 rounded-[2.5rem] reveal group">
+                <div class="flex justify-between items-start mb-12">
+                    <div class="p-5 bg-yellow-600/10 rounded-3xl border border-yellow-600/20 group-hover:bg-yellow-600/20 transition-all">
+                        <i data-lucide="layout" class="text-yellow-500 w-10 h-10"></i>
+                    </div>
+                    <span class="mono text-[10px] text-zinc-600 tracking-[0.3em]">REF: ALPHA_v1</span>
+                </div>
+                <h3 class="text-4xl font-black mb-6 gold-text uppercase">Cyber Dashboard</h3>
+                <p class="text-zinc-400 mb-10 font-light text-lg leading-relaxed">
+                    Ultra-fast real-time data monitoring system. Optimized for heavy traffic and low latency performance.
+                </p>
+                <div class="flex flex-wrap gap-3 mb-12">
+                    <span class="px-4 py-2 bg-white/5 rounded-full text-[10px] font-bold uppercase tracking-widest">React</span>
+                    <span class="px-4 py-2 bg-white/5 rounded-full text-[10px] font-bold uppercase tracking-widest">Socket.io</span>
+                </div>
+                <!-- DOWNLOAD LINK EXAMPLE: 'href' mein apni file ka link dalein -->
+                <a href="https://github.com/PRIME/archive/main.zip" class="w-full flex justify-center items-center bg-white text-black py-5 rounded-2xl font-black text-xs tracking-widest uppercase hover:bg-yellow-500 transition-all group-hover:scale-[1.02]">
+                    Get Source Code <i data-lucide="download" class="ml-3 w-4 h-4"></i>
+                </a>
+            </div>
+
+            <!-- Project Card 2 -->
+            <div class="glass-card p-10 rounded-[2.5rem] reveal group">
+                <div class="flex justify-between items-start mb-12">
+                    <div class="p-5 bg-yellow-600/10 rounded-3xl border border-yellow-600/20 group-hover:bg-yellow-600/20 transition-all">
+                        <i data-lucide="cpu" class="text-yellow-500 w-10 h-10"></i>
+                    </div>
+                    <span class="mono text-[10px] text-zinc-600 tracking-[0.3em]">REF: BETA_v4</span>
+                </div>
+                <h3 class="text-4xl font-black mb-6 gold-text uppercase">Aether Engine</h3>
+                <p class="text-zinc-400 mb-10 font-light text-lg leading-relaxed">
+                    Custom 3D graphics engine built on top of WebGL for immersive browser experiences.
+                </p>
+                <div class="flex flex-wrap gap-3 mb-12">
+                    <span class="px-4 py-2 bg-white/5 rounded-full text-[10px] font-bold uppercase tracking-widest">Three.js</span>
+                    <span class="px-4 py-2 bg-white/5 rounded-full text-[10px] font-bold uppercase tracking-widest">GLSL</span>
+                </div>
+                <a href="https://github.com/PRIME/aether/archive/v4.zip" class="w-full flex justify-center items-center bg-white text-black py-5 rounded-2xl font-black text-xs tracking-widest uppercase hover:bg-yellow-500 transition-all group-hover:scale-[1.02]">
+                    Download Build <i data-lucide="download" class="ml-3 w-4 h-4"></i>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- My Tech Arsenal Section -->
+    <section id="skills" class="py-32 px-6 md:px-24 border-y border-white/5">
+        <div class="max-w-6xl mx-auto flex flex-col lg:flex-row gap-20 items-center">
+            <div class="flex-1 reveal">
+                <h2 class="text-6xl font-black gold-text mb-8 uppercase italic">My Tech <br> Arsenal</h2>
+                <p class="text-zinc-500 text-xl font-light mb-12">Har language mera weapon hai, aur code mera art. Main sirf tools use nahi karta, unhe master karta hoon.</p>
+                
+                <!-- Arsenal Grid with New Hover Effects -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-6">
+                    <div class="tech-box p-8 rounded-3xl text-center group">
+                        <i data-lucide="framer" class="w-8 h-8 mx-auto mb-4 text-yellow-600 transition-all"></i>
+                        <span class="text-[10px] font-bold uppercase tracking-widest block transition-all">GSAP</span>
+                    </div>
+                    <div class="tech-box p-8 rounded-3xl text-center group">
+                        <i data-lucide="layers" class="w-8 h-8 mx-auto mb-4 text-yellow-600 transition-all"></i>
+                        <span class="text-[10px] font-bold uppercase tracking-widest block transition-all">Next.js</span>
+                    </div>
+                    <div class="tech-box p-8 rounded-3xl text-center group">
+                        <i data-lucide="database" class="w-8 h-8 mx-auto mb-4 text-yellow-600 transition-all"></i>
+                        <span class="text-[10px] font-bold uppercase tracking-widest block transition-all">Postgres</span>
+                    </div>
+                    <div class="tech-box p-8 rounded-3xl text-center group">
+                        <i data-lucide="zap" class="w-8 h-8 mx-auto mb-4 text-yellow-600 transition-all"></i>
+                        <span class="text-[10px] font-bold uppercase tracking-widest block transition-all">Tailwind</span>
+                    </div>
+                    <div class="tech-box p-8 rounded-3xl text-center group">
+                        <i data-lucide="box" class="w-8 h-8 mx-auto mb-4 text-yellow-600 transition-all"></i>
+                        <span class="text-[10px] font-bold uppercase tracking-widest block transition-all">Three.js</span>
+                    </div>
+                    <div class="tech-box p-8 rounded-3xl text-center group">
+                        <i data-lucide="github" class="w-8 h-8 mx-auto mb-4 text-yellow-600 transition-all"></i>
+                        <span class="text-[10px] font-bold uppercase tracking-widest block transition-all">DevOps</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flex-1 w-full space-y-12 reveal">
+                <div class="space-y-4">
+                    <div class="flex justify-between text-xs font-bold mono tracking-widest uppercase">
+                        <span>Problem Solving</span>
+                        <span class="gold-text">100%</span>
+                    </div>
+                    <div class="h-2 w-full bg-zinc-900 rounded-full overflow-hidden">
+                        <div class="skill-bar-inner p-100 h-full bg-yellow-600 shadow-[0_0_20px_var(--gold-glow)]"></div>
+                    </div>
+                </div>
+                <div class="space-y-4">
+                    <div class="flex justify-between text-xs font-bold mono tracking-widest uppercase">
+                        <span>Creative Coding</span>
+                        <span class="gold-text">98%</span>
+                    </div>
+                    <div class="h-2 w-full bg-zinc-900 rounded-full overflow-hidden">
+                        <div class="skill-bar-inner p-98 h-full bg-yellow-600 shadow-[0_0_20px_var(--gold-glow)]"></div>
+                    </div>
+                </div>
+                
+                <div class="mt-16 p-10 glass-card rounded-[2rem]">
+                    <h4 class="gold-text mono text-xs font-bold uppercase tracking-[0.4em] mb-6">// CORE EXPERTISE</h4>
+                    <ul class="space-y-4 text-sm font-light text-zinc-400">
+                        <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-4 text-yellow-600"></i> High-Level System Architecture</li>
+                        <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-4 text-yellow-600"></i> Premium UI/UX Motion Design</li>
+                        <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-4 text-yellow-600"></i> Scalable Microservices</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Elite Headquarters (New Section) -->
+    <section id="headquarters" class="py-40 px-6">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-20 items-center reveal">
+            <div>
+                <h2 class="text-6xl font-black mb-8 gold-text uppercase italic">Elite <br> Headquarters</h2>
+                <p class="text-zinc-500 text-xl font-light mb-12">Direct connection for high-level missions. Main hamesha active hoon digital space mein.</p>
+                
+                <div class="space-y-8">
+                    <div class="flex items-center space-x-6 group">
+                        <div class="p-4 bg-white/5 rounded-2xl group-hover:bg-yellow-600 transition-all">
+                            <i data-lucide="map-pin" class="w-6 h-6 text-yellow-600 group-hover:text-black"></i>
+                        </div>
+                        <div>
+                            <p class="mono text-[10px] text-zinc-600 uppercase">Location</p>
+                            <p class="font-bold tracking-widest">DIGITAL DIMENSION, GLOBAL</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-6 group">
+                        <div class="p-4 bg-white/5 rounded-2xl group-hover:bg-yellow-600 transition-all">
+                            <i data-lucide="mail" class="w-6 h-6 text-yellow-600 group-hover:text-black"></i>
+                        </div>
+                        <div>
+                            <p class="mono text-[10px] text-zinc-600 uppercase">Signal</p>
+                            <p class="font-bold tracking-widest uppercase">contact@prime-legacy.com</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="glass-card p-12 rounded-[3rem] text-center">
+                <div class="mb-10 p-8 border border-white/5 rounded-full inline-block">
+                    <i data-lucide="shield-check" class="w-20 h-20 gold-text opacity-50"></i>
+                </div>
+                <h3 class="text-2xl font-black mb-6 uppercase">Verified Developer</h3>
+                <p class="text-zinc-500 mb-10 text-sm">Main har project ko high security aur optimal performance ke saath deliver karta hoon.</p>
+                <div class="flex justify-center space-x-4">
+                    <a href="#" class="p-4 bg-white/5 rounded-xl hover:bg-yellow-600 transition-all hover:text-black"><i data-lucide="twitter"></i></a>
+                    <a href="#" class="p-4 bg-white/5 rounded-xl hover:bg-yellow-600 transition-all hover:text-black"><i data-lucide="linkedin"></i></a>
+                    <a href="#" class="p-4 bg-white/5 rounded-xl hover:bg-yellow-600 transition-all hover:text-black"><i data-lucide="message-square"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-20 text-center border-t border-white/5">
+        <div class="gold-text text-3xl font-black mb-8">PRIME</div>
+        <div class="flex justify-center space-x-8 mb-12 opacity-40">
+            <i data-lucide="shield" class="w-5 h-5"></i>
+            <i data-lucide="globe" class="w-5 h-5"></i>
+            <i data-lucide="hash" class="w-5 h-5"></i>
+        </div>
+        <p class="mono text-[10px] text-zinc-600 tracking-[0.5em] uppercase">Built With Pure Logic</p>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        // 3D Scene Setup
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        document.getElementById('canvas-container').appendChild(renderer.domElement);
+
+        const group = new THREE.Group();
+        const geometry = new THREE.OctahedronGeometry(15, 0);
+        const material = new THREE.MeshPhongMaterial({ 
+            color: 0xD4AF37, 
+            wireframe: true, 
+            transparent: true, 
+            opacity: 0.1 
+        });
+
+        for(let i=0; i<30; i++) {
+            const mesh = new THREE.Mesh(geometry, material);
+            mesh.position.set((Math.random()-0.5)*1000, (Math.random()-0.5)*1000, (Math.random()-0.5)*1000);
+            mesh.rotation.set(Math.random()*Math.PI, Math.random()*Math.PI, 0);
+            mesh.scale.setScalar(Math.random() * 3 + 1);
+            group.add(mesh);
+        }
+        scene.add(group);
+
+        const pointLight = new THREE.PointLight(0xffffff, 1.5);
+        pointLight.position.set(100, 100, 100);
+        scene.add(pointLight);
+        scene.add(new THREE.AmbientLight(0xffffff, 0.4));
+
+        camera.position.z = 600;
+
+        let mouseX = 0, mouseY = 0;
+        document.addEventListener('mousemove', (e) => {
+            mouseX = (e.clientX - window.innerWidth/2) * 0.05;
+            mouseY = (e.clientY - window.innerHeight/2) * 0.05;
+        });
+
+        function animate() {
+            requestAnimationFrame(animate);
+            group.rotation.y += 0.0008;
+            camera.position.x += (mouseX - camera.position.x) * 0.03;
+            camera.position.y += (-mouseY - camera.position.y) * 0.03;
+            camera.lookAt(scene.position);
+            renderer.render(scene, camera);
+        }
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        window.onload = animate;
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
